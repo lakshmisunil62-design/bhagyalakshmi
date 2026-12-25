@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>भाग्यलक्ष्मी</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#090c18;--card:#131829;--line:#ffffff1c;--ink:#fbf3e2;--mute:#bdb7c9;--gold:#e9bc5c;--saf:#f59331;--head:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:auto;padding:0 1rem calc(7rem + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:#090c18e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(.5rem + env(safe-area-inset-top)) max(1rem,calc(50% - 464px)) .5rem}
+.row{display:flex;gap:.5rem;align-items:center}.between{justify-content:space-between}.wraps{flex-wrap:wrap}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.4;margin:0}h1{font-size:1.6rem;color:var(--gold)}h2{font-size:1.35rem;margin:1.6rem 0 .6rem}h3{font-size:1.15rem}
+button,input,select{font:inherit;min-height:48px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.3rem 1rem}
+button{cursor:pointer;transition:transform .15s}button:active{transform:scale(.96)}
+.gold{background:linear-gradient(135deg,var(--gold),var(--saf));color:#231304;border:0;font-weight:700}
+:focus-visible{outline:3px solid var(--gold)}
+#q{flex:1;min-width:0}
+.hero{margin-top:1rem;border-radius:24px;padding:8rem 1.2rem 1.4rem;border:1px solid #e9bc5c55;background:radial-gradient(ellipse 25% 55% at 72% 38%,#ffe7a6,#e58a28 40%,#6b2314 72%,transparent),linear-gradient(160deg,#1b2147,#2a0f1d);text-shadow:0 2px 8px #000}
+.hero h2{font-size:2rem;margin:0}
+.rail{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem 0 .6rem}
+.tile{flex:0 0 12rem;scroll-snap-align:start;border-radius:18px;text-align:left;padding:0;overflow:hidden;line-height:1.45}
+.tile i{display:flex;justify-content:center;align-items:center;height:7.5rem;font-style:normal;font-size:3rem;background:radial-gradient(circle,#f5933188,#4a1830 55%,#171d3d)}
+.tile span{display:block;padding:.6rem .8rem}.tile small{display:block}
+@media(hover:hover){.tile:hover{transform:translateY(-4px);box-shadow:0 8px 24px #f5933133}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.8rem}.grid .tile{flex:auto}
+small{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem;margin-top:1rem}
+.read{white-space:pre-line;max-width:34rem;margin:1rem auto;font-size:1.15rem;line-height:2}
+label{display:flex;gap:.8rem;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--saf);flex:none}
+progress{width:100%;accent-color:var(--gold)}
+#tap{display:flex;width:15rem;height:15rem;max-width:80vw;max-height:80vw;border-radius:50%;margin:1.5rem auto;padding:10px;border:0;background:conic-gradient(var(--saf) var(--p),#ffffff18 0);box-shadow:0 0 60px #f5933140;touch-action:manipulation;user-select:none}
+#tap b{display:flex;flex:1;align-self:stretch;align-items:center;justify-content:center;border-radius:50%;background:var(--card);font-size:4rem;color:var(--gold)}
+#chat{display:flex;flex-direction:column;gap:.6rem;margin:1rem 0}
+.msg{max-width:85%;padding:.6rem .9rem;border-radius:18px;background:var(--card);border:1px solid var(--line);white-space:pre-line;align-self:flex-start}.me{align-self:flex-end;background:#7a3a12}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;background:#0d1122f2;border-top:1px solid var(--line);padding:.25rem .25rem calc(.25rem + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:9rem;border:0;background:none;padding:.2rem;font-size:.75rem;line-height:1.5;border-radius:14px;color:var(--mute)}
+nav button[aria-current=page]{color:var(--gold);background:#e9bc5c1f}
+main>*{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="row between"><button id="back" aria-label="पीछे जाएँ">←</button><h1>🪔 भाग्यलक्ष्मी</h1><button data-go="settings" aria-label="सेटिंग्स">⚙️</button></div></header>
+<main class="wrap"></main>
+<nav></nav>
+<script>
+const $=s=>document.querySelector(s),main=$('main');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('bl_'+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('bl_'+k,JSON.stringify(v))}catch{}};
+
+/* Content */
+const ITEMS=[
+{id:'jagdish',t:'ओम जय जगदीश हरे',d:'भगवान विष्णु की आरती',c:'आरती',i:'🕉️',k:'aarti vishnu jagdish',x:`ओम जय जगदीश हरे, स्वामी जय जगदीश हरे।
+भक्त जनों के संकट, दास जनों के संकट,
+क्षण में दूर करे॥ ओम जय जगदीश हरे॥
+
+जो ध्यावे फल पावे, दुख बिनसे मन का।
+सुख सम्पति घर आवे, कष्ट मिटे तन का॥ ओम जय जगदीश हरे॥`},
+{id:'hanuman',t:'हनुमान चालीसा (आरंभ)',d:'गोस्वामी तुलसीदास जी की रचना',c:'चालीसा',i:'🙏',k:'hanuman chalisa',x:`जय हनुमान ज्ञान गुन सागर।
+जय कपीस तिहुँ लोक उजागर॥
+राम दूत अतुलित बल धामा।
+अंजनि पुत्र पवनसुत नामा॥`},
+{id:'gayatri',t:'गायत्री मंत्र',d:'बुद्धि के प्रकाश की प्रार्थना',c:'मंत्र',i:'🌅',k:'gayatri mantra',x:`ॐ भूर्भुवः स्वः।
+तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि।
+धियो यो नः प्रचोदयात्॥`},
+{id:'lakshmi',t:'लक्ष्मी जी का वास',d:'दीवाली की लोककथा (सार)',c:'कथा',i:'🪷',k:'katha lakshmi diwali',x:`एक लोककथा के अनुसार, दीवाली की रात एक गरीब परिवार ने अपना घर साफ़ किया, दीप जलाया और प्रेम से माँ लक्ष्मी को याद किया। उनकी सच्ची श्रद्धा और मेहनत से माँ प्रसन्न हुईं।
+
+सीख: जहाँ स्वच्छता, परिश्रम और आपसी प्रेम हो, वहाँ सुख-समृद्धि आती है।`},
+{id:'ganesh',t:'गणेश जी की परिक्रमा',d:'माता-पिता के आदर की कथा (सार)',c:'कथा',i:'🐘',k:'katha ganesh parikrama',x:`कथा है कि एक बार गणेश जी और कार्तिकेय जी में संसार की परिक्रमा की होड़ हुई। कार्तिकेय जी अपने मोर पर निकल पड़े। गणेश जी ने माता पार्वती और पिता शिव की परिक्रमा की और कहा कि मेरा संसार आप ही हैं।
+
+सीख: माता-पिता का आदर सबसे बड़ा धर्म है।`}];
+const SETS={
+daily:['रोज़ की पूजा',['दीपक','घी या तेल','रुई की बत्ती','अगरबत्ती / धूप','फूल','रोली / चंदन','अक्षत (चावल)','जल का लोटा','प्रसाद']],
+lakshmi:['लक्ष्मी-गणेश पूजा',['लक्ष्मी-गणेश की मूर्ति','लाल कपड़ा और चौकी','कलश और नारियल','आम के पत्ते','कमल या लाल फूल','दूर्वा','रोली, मौली, अक्षत','खील-बताशे','मिठाई और फल','दीपक और कपूर']]};
+const QA=[
+['घर में दीपक कब जलाएँ?','diya deepak lamp दीपक दीया','आम तौर पर सुबह पूजा के समय और शाम को संध्या के समय दीपक जलाया जाता है। दीपक को सुरक्षित जगह पर रखें।'],
+['एकादशी का व्रत क्या है?','ekadashi vrat fast एकादशी व्रत','एकादशी भगवान विष्णु को समर्पित तिथि है। कई लोग इस दिन अन्न, खासकर चावल, नहीं खाते। बुज़ुर्ग, बीमार या गर्भवती व्यक्ति व्रत से पहले डॉक्टर से सलाह लें।'],
+['पूजा में पहले किसकी पूजा करें?','ganesh pehle first गणेश पहले','परंपरा के अनुसार सबसे पहले श्री गणेश जी की पूजा की जाती है, ताकि कार्य बिना विघ्न के पूरा हो।'],
+['माला में 108 मनके क्यों?','108 manke मनके','108 को पवित्र संख्या माना जाता है। एक व्याख्या इसे 12 राशियों और 9 ग्रहों के गुणनफल से जोड़ती है।'],
+['लक्ष्मी पूजा कब करें?','lakshmi laxmi diwali muhurat लक्ष्मी दीवाली','दीवाली पर लक्ष्मी पूजा आम तौर पर प्रदोष काल में की जाती है। शुक्रवार को भी कई लोग पूजा करते हैं। सही मुहूर्त पंडित जी से पूछें।']];
+const PAGES={home:['🏠','होम'],aarti:['🕉️','आरती'],katha:['📖','कथा'],puja:['🌺','पूजा सामग्री'],jaap:['📿','जाप माला'],pandit:['🧘','पंडित जी'],panchang:['🗓️','पंचांग']};
+
+/* State */
+let lang=load('lang','hi-IN'),size=load('size',18),jap=load('jap',{n:0,m:0}),filter='सब',query='',chat=[],rec,armed=0;
+const done=load('checks',{}),scroll={};
+const font=d=>{size=Math.min(28,Math.max(16,size+d));document.documentElement.style.fontSize=size+'px';save('size',size)};
+
+/* Speech */
+const tts=window.speechSynthesis;let speaking,run=0;
+function stop(){run++;tts?.cancel();if(speaking){speaking.textContent='🔊 सुनाओ';speaking=null}}
+function speak(btn,text){
+  const was=speaking===btn;stop();if(was)return;
+  if(!tts){btn.textContent='आवाज़ उपलब्ध नहीं';return}
+  const id=++run,parts=text.split(/[।॥\n.?]+/).filter(p=>p.trim());speaking=btn;btn.textContent='⏹ रोको';
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=lang;u.rate=.9;
+    if(i==parts.length-1)u.onend=()=>{if(id==run)stop()};tts.speak(u)});
+}
+const SAY='<button class="gold say">🔊 सुनाओ</button>';
+
+/* Views */
+const tile=(go,i,t,d)=>`<button class="tile" data-go="${go}"><i>${i}</i><span>${t}<small>${d}</small></span></button>`;
+const itemTile=x=>tile('item-'+x.id,x.i,x.t,x.d);
+const rail=(t,h)=>`<h2>${t}</h2><div class="rail">${h}</div>`;
+const title=p=>`<h2>${PAGES[p][0]} ${PAGES[p][1]}</h2>`;
+const list=katha=>ITEMS.filter(x=>(x.c=='कथा')==katha);
+
+function home(){
+  const recent=load('recent',[]).map(id=>ITEMS.find(x=>x.id==id)).filter(Boolean);
+  main.innerHTML=`<div class="row" style="margin-top:1rem"><input id="q" type="search" placeholder="खोजें: आरती, व्रत, माला…" aria-label="खोज"><button id="mic" aria-label="बोलकर खोजें">🎤</button></div><p id="note" role="status"></p><div id="results"></div><div id="feed">
+  <div class="hero"><small>आज का भक्ति पाठ</small><h2>${ITEMS[0].t}</h2><p>${ITEMS[0].d}</p><button class="gold" data-go="item-jagdish">पढ़ें और सुनें</button></div>
+  ${recent.length?rail('हाल में देखा',recent.map(itemTile).join('')):''}
+  ${rail('लोकप्रिय आरती और पाठ',list(false).map(itemTile).join(''))}
+  ${rail('कथाएँ',list(true).map(itemTile).join(''))}
+  ${rail('आज की भक्ति',['puja','pandit','jaap','panchang'].map(p=>tile(p,...PAGES[p],p=='puja'?'रोज़ की पूजा':'खोलें')).join(''))}</div>`;
+  $('#q').value=query;$('#q').oninput=e=>{query=e.target.value;search()};$('#mic').onclick=mic;search();
+}
+function search(){
+  const w=query.toLowerCase().replace(/[?।.,!]/g,'').split(/\s+/).filter(Boolean),has=s=>w.every(v=>s.toLowerCase().includes(v));
+  $('#feed').hidden=w.length>0;
+  const hits=!w.length?[]:[
+    ...ITEMS.filter(x=>has([x.t,x.d,x.c,x.k].join(' '))).map(itemTile),
+    ...Object.entries(PAGES).filter(([p,a])=>p!='home'&&has(p+' '+a[1])).map(([p,a])=>tile(p,...a,'पेज खोलें')),
+    ...QA.filter(q=>has(q[0]+' '+q[1])).map(q=>tile('pandit','❓',q[0],'पंडित जी से पूछें'))];
+  $('#results').innerHTML=w.length?`<div class="grid">${hits.join('')}</div>`+(hits.length?'':'<p>कुछ नहीं मिला। कोई छोटा शब्द लिखें, जैसे “आरती”।</p>'):'';
+}
+function mic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,note=t=>{const n=$('#note');if(n)n.textContent=t};
+  if(!SR){note('इस ब्राउज़र में माइक नहीं चलता। कृपया टाइप करें।');return}
+  if(rec){rec.stop();return}
+  stop();rec=new SR();rec.lang=lang;note('बोलिए…');
+  rec.onresult=e=>{query=e.results[0][0].transcript.replace(/[।.?]+$/,'');if($('#q')){$('#q').value=query;search();note('')}};
+  rec.onerror=()=>note('आवाज़ नहीं पहचानी। इंटरनेट और माइक की अनुमति जाँचें।');
+  rec.onend=()=>rec=null;
+  try{rec.start()}catch{rec=null;note('माइक शुरू नहीं हुआ।')}
+}
+function library(page){
+  const katha=page=='katha',f=katha?'सब':filter;
+  main.innerHTML=title(page)+`<input id="find" type="search" placeholder="इस पेज में खोजें" style="width:100%" aria-label="खोज">`+(katha?'':`<div class="row wraps" style="margin:.8rem 0">${['सब','आरती','चालीसा','मंत्र'].map(c=>`<button data-f="${c}" class="${c==f?'gold':''}">${c}</button>`).join('')}</div>`)+'<div class="grid" id="grid" style="margin-top:.8rem"></div>';
+  const fill=()=>{const v=$('#find').value.toLowerCase();$('#grid').innerHTML=list(katha).filter(x=>(f=='सब'||x.c==f)&&[x.t,x.d,x.k].join(' ').toLowerCase().includes(v)).map(itemTile).join('')||'<p>कुछ नहीं मिला।</p>'};
+  $('#find').oninput=fill;fill();
+}
+function reader(x){
+  save('recent',[x.id,...load('recent',[]).filter(i=>i!=x.id)].slice(0,4));
+  main.innerHTML=`<div class="hero"><h2>${x.t}</h2><small>${x.d}</small></div><div class="row wraps" style="margin-top:1rem">${SAY}<button data-size="-2">A-</button><button data-size="2">A+</button></div><article class="read">${x.x}</article>`;
+  $('.say').onclick=e=>speak(e.target,x.t+'।'+x.x);
+}
+function puja(){
+  main.innerHTML=title('puja')+Object.entries(SETS).map(([id,[t,items]])=>`<section class="box" data-set="${id}"><h3>${t} सामग्री</h3><progress max="${items.length}"></progress><small></small>${items.map(n=>`<label><input type="checkbox" value="${n}" ${done[id+n]?'checked':''}><span>${n}</span></label>`).join('')}<div class="row wraps" style="margin-top:.8rem">${SAY}<button class="clear">सब टिक हटाएँ</button></div></section>`).join('');
+  main.querySelectorAll('section').forEach(s=>{
+    const id=s.dataset.set,boxes=[...s.querySelectorAll('input[type="checkbox"]')],[t,items]=SETS[id];
+    const update=()=>{boxes.forEach(c=>{c.checked?done[id+c.value]=true:delete done[id+c.value]});const n=boxes.filter(c=>c.checked).length;s.querySelector('progress').value=n;s.querySelector('small').textContent=`${n} / ${items.length} तैयार`;save('checks',done)};
+    boxes.forEach(c=>c.onchange=update);update();
+    s.querySelector('.clear').onclick=()=>{boxes.forEach(c=>c.checked=false);update()};
+    s.querySelector('.say').onclick=e=>speak(e.target,t+'।'+items.join('।')+'।टिक किया हुआ: '+boxes.filter(c=>c.checked).map(c=>c.value).join(', '));
+  });
+}
+function jaap(){
+  main.innerHTML=title('jaap')+`<button id="tap" aria-label="जाप गिनें"><b></b></button><p id="stat" aria-live="polite" style="text-align:center"></p><div class="row wraps" style="justify-content:center">${SAY}<button id="reset">रीसेट</button></div>`;
+  const draw=()=>{$('#tap b').textContent=jap.n;$('#tap').style.setProperty('--p',jap.n/1.08+'%');$('#stat').textContent=`गिनती: ${jap.n} / 108। पूरी माला: ${jap.m}`;save('jap',jap)};
+  draw();
+  $('#tap').onclick=()=>{if(jap.n>=108)jap.n=0;if(++jap.n==108){jap.m++;navigator.vibrate?.(400)}draw()};
+  $('#reset').onclick=e=>{if(Date.now()-armed>3000){armed=Date.now();e.target.textContent='पक्का? फिर दबाएँ';return}armed=0;jap={n:0,m:0};e.target.textContent='रीसेट';draw()};
+  $('.say').onclick=e=>speak(e.target,$('#stat').textContent);
+}
+function panchang(){
+  const now=new Date(),day=now.toLocaleDateString('en-CA'),t=load('tithi',{});
+  main.innerHTML=title('panchang')+`<div class="box" id="p"><h3>${now.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h3><p>एकादशी / व्रत: हर महीने शुक्ल और कृष्ण पक्ष में एक-एक एकादशी आती है। तारीख स्थानीय पंचांग से देखें।</p><p>शुभ समय: जानकारी उपलब्ध नहीं (प्लेसहोल्डर)<br>अशुभ समय (राहुकाल): जानकारी उपलब्ध नहीं (प्लेसहोल्डर)</p></div><div class="box"><label for="tithi">आज की तिथि (स्थानीय पंचांग से)</label><input id="tithi" style="width:100%;margin:.6rem 0" placeholder="तिथि यहाँ लिखें"><small>ध्यान दें: तिथि और मुहूर्त शहर के अनुसार बदल सकते हैं।</small></div><p>${SAY}</p>`;
+  $('#tithi').value=t.day==day?t.value:'';$('#tithi').oninput=e=>save('tithi',{day,value:e.target.value});
+  $('.say').onclick=e=>speak(e.target,$('#p').innerText+($('#tithi').value?'। तिथि: '+$('#tithi').value:''));
+}
+function pandit(){
+  main.innerHTML=title('pandit')+`<div class="box">🙏 नमस्ते। सवाल चुनें या हिंदी / Hinglish में लिखें।<br><small>ये पहले से लिखे हुए जवाब हैं, कोई ऑनलाइन AI नहीं।</small></div><div id="chat" aria-live="polite"></div><div class="rail">${QA.map((q,i)=>`<button data-q="${i}" style="flex:none">${q[0]}</button>`).join('')}</div><form class="row"><input id="q" placeholder="अपना सवाल लिखें" style="flex:1;min-width:0" aria-label="सवाल"><button class="gold">पूछें</button></form><div class="row wraps" style="margin-top:.6rem">${SAY}<button id="clear">चैट साफ़ करें</button></div>`;
+  const draw=()=>{$('#chat').replaceChildren(...chat.map(([me,t])=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;return d}))};
+  const ask=(text,q)=>{stop();chat.push([1,text],[0,q?q[2]:'क्षमा करें, इस सवाल का तैयार जवाब अभी नहीं है। नीचे दिए सवाल चुनें या लोकल पंडित जी से पूछें।']);draw();$('#chat').lastChild.scrollIntoView({block:'nearest'})};
+  main.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(QA[b.dataset.q][0],QA[b.dataset.q]));
+  $('form').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;const low=v.toLowerCase();ask(v,QA.find(q=>q[0]==v||q[1].split(' ').some(k=>low.includes(k))));$('#q').value=''};
+  $('#clear').onclick=()=>{stop();chat=[];draw()};
+  $('.say').onclick=e=>{const a=chat.filter(m=>!m[0]).pop();speak(e.target,a?a[1]:'पहले कोई सवाल पूछें')};
+  draw();
+}
+function settings(){
+  main.innerHTML=`<h2>⚙️ सेटिंग्स</h2><div class="box row wraps">अक्षर का आकार <button data-size="-2">A-</button><button data-size="2">A+</button></div><div class="box"><label for="lang">बोलने और सुनने की भाषा</label><select id="lang" style="margin-top:.6rem"><option value="hi-IN">हिंदी</option><option value="en-IN">English</option></select></div>`;
+  $('#lang').value=lang;$('#lang').onchange=e=>{lang=e.target.value;save('lang',lang)};
+}
+
+/* Router */
+let page=null;
+const VIEWS={home,aarti:()=>library('aarti'),katha:()=>library('katha'),puja,jaap,pandit,panchang,settings};
+function render(){
+  if(page)scroll[page]=scrollY;
+  stop();rec?.abort();
+  page=location.hash.slice(1)||'home';
+  const item=ITEMS.find(x=>'item-'+x.id==page);
+  if(!item&&!VIEWS[page])page='home';
+  item?reader(item):VIEWS[page]();
+  main.insertAdjacentHTML('beforeend','<p style="text-align:center;margin-top:2rem"><small>ये सिर्फ धार्मिक जानकारी के लिए है; किसी विशेष पूजा या मुहूर्त के लिए लोकल पंडित जी से सलाह लें।</small></p>');
+  $('#back').style.visibility=page=='home'?'hidden':'visible';
+  const tab=item?(item.c=='कथा'?'katha':'aarti'):page;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  scrollTo(0,scroll[page]||0);
+}
+function go(p){
+  if(p==page)return;
+  scroll[p]=0;history.pushState({d:(history.state?.d||0)+1},'','#'+p);render();
+}
+$('nav').innerHTML=['home','aarti','katha','puja','jaap','pandit','panchang'].map(p=>`<button data-go="${p}">${PAGES[p][0]}<br>${p=='puja'?'पूजा':p=='jaap'?'जाप':p=='pandit'?'पंडित':PAGES[p][1]}</button>`).join('');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(b.dataset.go);
+  if(b.dataset.size)font(+b.dataset.size);
+  if(b.dataset.f){filter=b.dataset.f;library('aarti')}
+});
+$('#back').onclick=()=>history.state?.d?history.back():go('home');
+history.scrollRestoration='manual';
+addEventListener('popstate',render);
+font(0);render();
+</script></body></html>
