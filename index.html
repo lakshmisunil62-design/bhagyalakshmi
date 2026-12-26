@@ -2,6 +2,7 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>भाग्यलक्ष्मी</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#090c18">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#090c18;--card:#131829;--line:#ffffff1c;--ink:#fbf3e2;--mute:#bdb7c9;--gold:#e9bc5c;--saf:#f59331;--head:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;color-scheme:dark}
@@ -39,9 +40,19 @@ nav button{flex:1;max-width:9rem;border:0;background:none;padding:.2rem;font-siz
 nav button[aria-current=page]{color:var(--gold);background:#e9bc5c1f}
 main>*{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#mini{position:fixed;z-index:6;left:.5rem;right:.5rem;bottom:calc(4.4rem + env(safe-area-inset-bottom));max-width:40rem;margin:auto;display:flex;gap:.3rem;padding:.3rem;background:#1b2038;border:1px solid var(--gold);border-radius:99px}
+#mt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.full nav{display:none}
+.art{text-align:center;padding-top:1rem}.art b{display:block;font-size:6rem}
+#seek{width:100%;accent-color:var(--gold);padding:0;margin-top:1rem}
+.ctl{justify-content:center;flex-wrap:wrap;margin-top:.5rem}
+.read p{margin:.3rem 0;border-radius:10px;padding:0 .5rem}.read .now{background:#e9bc5c2e;color:var(--gold)}
+[hidden]{display:none!important}
+.mean{color:var(--mute);font-size:.95em}
 </style></head><body>
-<header><div class="row between"><button id="back" aria-label="पीछे जाएँ">←</button><h1>🪔 भाग्यलक्ष्मी</h1><button data-go="settings" aria-label="सेटिंग्स">⚙️</button></div></header>
+<header><div class="row between"><button id="back" aria-label="पीछे जाएँ">←</button><h1>🪔 भाग्यलक्ष्मी</h1><button data-go="settings" aria-label="सेटिंग्स">⚙️</button></div><small id="net" role="status" hidden>ऑफ़लाइन: सहेजी हुई सामग्री दिख रही है</small></header>
 <main class="wrap"></main>
+<div id="mini" hidden><button id="mt"></button><button id="mp" aria-label="चलाएँ या रोकें">▶</button><button id="mn" aria-label="अगला">⏭</button><button id="mx" aria-label="बंद करें">✕</button></div>
 <nav></nav>
 <script>
 const $=s=>document.querySelector(s),main=$('main');
@@ -69,30 +80,54 @@ const ITEMS=[
 {id:'ganesh',t:'गणेश जी की परिक्रमा',d:'माता-पिता के आदर की कथा (सार)',c:'कथा',i:'🐘',k:'katha ganesh parikrama',x:`कथा है कि एक बार गणेश जी और कार्तिकेय जी में संसार की परिक्रमा की होड़ हुई। कार्तिकेय जी अपने मोर पर निकल पड़े। गणेश जी ने माता पार्वती और पिता शिव की परिक्रमा की और कहा कि मेरा संसार आप ही हैं।
 
 सीख: माता-पिता का आदर सबसे बड़ा धर्म है।`}];
+[
+['ramchandra','श्री रामचन्द्र कृपालु','भजन','🏹','ram bhajan तुलसीदास','श्रीरामचन्द्र कृपालु भजु मन हरण भवभय दारुणं।\nनवकंज लोचन कंज मुख कर कंज पद कंजारुणं॥'],
+['mahamantra','हरे कृष्ण महामंत्र','भजन','🦚','krishna bhajan kirtan','हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे।\nहरे राम हरे राम, राम राम हरे हरे॥'],
+['gita','भगवद्गीता','ग्रंथ','📘','gita geeta','18 अध्याय: अर्जुन विषाद, सांख्य, कर्म, ज्ञान-कर्म-संन्यास, कर्म संन्यास, ध्यान, ज्ञान-विज्ञान, अक्षर ब्रह्म, राजविद्या, विभूति, विश्वरूप, भक्ति, क्षेत्र-क्षेत्रज्ञ, गुणत्रय, पुरुषोत्तम, दैवासुर, श्रद्धात्रय, मोक्ष संन्यास।\nअध्याय 2, श्लोक 47:\nकर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nअर्थ: कर्म करना आपके हाथ में है, फल की चिंता न करें।\nअध्याय 4, श्लोक 7:\nयदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअर्थ: जब धर्म घटता है, तब भगवान प्रकट होते हैं।\nअध्याय 18, श्लोक 66:\nसर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअर्थ: सब आश्रय छोड़कर मेरी शरण में आओ।'],
+['manas','रामचरितमानस','ग्रंथ','🏹','ramayan ramcharitmanas','सात कांड: बाल, अयोध्या, अरण्य, किष्किन्धा, सुन्दर, लंका, उत्तर।\nमंगल भवन अमंगल हारी। द्रवउ सो दसरथ अजिर बिहारी॥\nअर्थ: मंगल करने वाले श्रीराम मुझ पर कृपा करें।\nपरहित सरिस धर्म नहिं भाई। पर पीड़ा सम नहिं अधमाई॥\nअर्थ: भलाई जैसा धर्म नहीं, किसी को दुख देने जैसा पाप नहीं।'],
+['sundar','सुन्दरकांड (सार)','ग्रंथ','🐒','sunderkand hanuman','हनुमान जी समुद्र लाँघकर लंका पहुँचे, सीता माता को राम जी की अंगूठी दी, लंका दहन किया और उनका समाचार लेकर लौटे।'],
+['saptashati','दुर्गा सप्तशती (सार)','ग्रंथ','🔱','durga devi mahatmya','700 श्लोक, 13 अध्याय। देवी द्वारा मधु-कैटभ, महिषासुर और शुम्भ-निशुम्भ पर विजय का वर्णन।'],
+['shiv','शिव महिम्न और चालीसा (परिचय)','ग्रंथ','🔱','shiv shiva mahimna chalisa','शिव महिम्न स्तोत्र पुष्पदंत की रचना मानी जाती है, जिसमें शिव की महिमा है। शिव चालीसा सरल चौपाइयों में शिव स्तुति है।'],
+['sahasra','विष्णु सहस्रनाम (परिचय)','ग्रंथ','🪷','vishnu sahasranama','महाभारत के अनुशासन पर्व में भीष्म पितामह ने युधिष्ठिर को विष्णु के हज़ार नाम बताए।'],
+['satya','सत्यनारायण कथा','कथा','🪔','satyanarayan','सत्य का संकल्प लेकर पूजा और कथा की जाती है। कथा सिखाती है कि वचन न भूलें, अहंकार न करें और प्रसाद का आदर करें।'],
+['ekadashi','एकादशी व्रत कथा','कथा','🌙','ekadashi vrat','एक कथा के अनुसार विष्णु जी के तेज से प्रकट देवी एकादशी ने मुर दैत्य का वध किया। इसलिए यह तिथि व्रत और भक्ति की है।'],
+['somvar','सोमवार व्रत कथा','कथा','🔱','monday somwar shiv vrat','एक निःसंतान साहूकार ने श्रद्धा से सोमवार व्रत किया। शिव-पार्वती की कृपा से पुत्र मिला और संकट में उसकी रक्षा हुई।'],
+['guruvar','बृहस्पतिवार व्रत कथा','कथा','🌼','thursday brihaspati guruvar vrat','दान और पूजा से विमुख एक रानी ने धन खोया। श्रद्धा से गुरुवार व्रत करने पर सुख लौटा।'],
+['sankashti','संकष्टी चतुर्थी','कथा','🐘','sankashti chaturthi ganesh vrat','भक्त संकट दूर करने के लिए गणेश जी का व्रत रखते हैं और चंद्र दर्शन के बाद पारण करते हैं।'],
+['janmashtami','जन्माष्टमी','कथा','🦚','janmashtami krishna','मथुरा के कारागार में श्रीकृष्ण का जन्म हुआ। वसुदेव जी उन्हें यमुना पार गोकुल ले गए।'],
+['navratri','नवरात्रि','कथा','🔱','navratri durga','नौ दिन देवी के नौ रूपों की पूजा होती है। माँ दुर्गा की महिषासुर पर विजय धर्म की जीत है।'],
+['karwa','करवा चौथ','कथा','🌕','karwa chauth vrat','कथा में वीरावती ने भाइयों के छल से समय से पहले व्रत खोला और संकट आया। श्रद्धा से फिर व्रत करने पर पति स्वस्थ हुए।'],
+['mahashivratri','महाशिवरात्रि','कथा','🔱','shivratri shiv','एक शिकारी रात भर बेल के पेड़ पर जागा और अनजाने में शिवलिंग पर पत्ते गिराता रहा। शिव कृपा से उसका हृदय बदल गया।']
+].forEach(([id,t,c,i,k,x])=>ITEMS.push({id,t,c,i,k,x,d:c}));
+Object.assign(ITEMS[0],{mp3:''}); /* MP3 जोड़ने के लिए: mp3:'audio/file.mp3' */
 const SETS={
 daily:['रोज़ की पूजा',['दीपक','घी या तेल','रुई की बत्ती','अगरबत्ती / धूप','फूल','रोली / चंदन','अक्षत (चावल)','जल का लोटा','प्रसाद']],
-lakshmi:['लक्ष्मी-गणेश पूजा',['लक्ष्मी-गणेश की मूर्ति','लाल कपड़ा और चौकी','कलश और नारियल','आम के पत्ते','कमल या लाल फूल','दूर्वा','रोली, मौली, अक्षत','खील-बताशे','मिठाई और फल','दीपक और कपूर']]};
+lakshmi:['लक्ष्मी-गणेश पूजा',['लक्ष्मी-गणेश की मूर्ति','लाल कपड़ा और चौकी','कलश और नारियल','आम के पत्ते','कमल या लाल फूल','दूर्वा','रोली, मौली, अक्षत','खील-बताशे','मिठाई और फल','दीपक और कपूर']],
+...Object.fromEntries([['shiv','शिव पूजा','जल,दूध,बेलपत्र,सफ़ेद फूल,चंदन,धूप-दीप,फल'],['ganesh','गणेश पूजा','गणेश मूर्ति,दूर्वा,मोदक / लड्डू,लाल फूल,सिंदूर,धूप-दीप'],['satya','सत्यनारायण कथा पूजा','चौकी,पीला कपड़ा,केले के पत्ते,कलश,पंचामृत,पंजीरी,तुलसी,फल'],['hanuman','हनुमान पूजा','हनुमान चित्र,सिंदूर,चमेली का तेल,लाल फूल,गुड़-चना,धूप-दीप'],['durga','नवरात्रि / दुर्गा पूजा','कलश,जौ,लाल चुनरी,नारियल,श्रृंगार सामग्री,लाल फूल,धूप-दीप'],['hawan','हवन / यज्ञ','हवन कुंड,आम की लकड़ी,हवन सामग्री,घी,कपूर,अक्षत,नारियल']].map(([k,t,l])=>[k,[t,l.split(',')]]))};
 const QA=[
 ['घर में दीपक कब जलाएँ?','diya deepak lamp दीपक दीया','आम तौर पर सुबह पूजा के समय और शाम को संध्या के समय दीपक जलाया जाता है। दीपक को सुरक्षित जगह पर रखें।'],
 ['एकादशी का व्रत क्या है?','ekadashi vrat fast एकादशी व्रत','एकादशी भगवान विष्णु को समर्पित तिथि है। कई लोग इस दिन अन्न, खासकर चावल, नहीं खाते। बुज़ुर्ग, बीमार या गर्भवती व्यक्ति व्रत से पहले डॉक्टर से सलाह लें।'],
 ['पूजा में पहले किसकी पूजा करें?','ganesh pehle first गणेश पहले','परंपरा के अनुसार सबसे पहले श्री गणेश जी की पूजा की जाती है, ताकि कार्य बिना विघ्न के पूरा हो।'],
 ['माला में 108 मनके क्यों?','108 manke मनके','108 को पवित्र संख्या माना जाता है। एक व्याख्या इसे 12 राशियों और 9 ग्रहों के गुणनफल से जोड़ती है।'],
 ['लक्ष्मी पूजा कब करें?','lakshmi laxmi diwali muhurat लक्ष्मी दीवाली','दीवाली पर लक्ष्मी पूजा आम तौर पर प्रदोष काल में की जाती है। शुक्रवार को भी कई लोग पूजा करते हैं। सही मुहूर्त पंडित जी से पूछें।']];
-const PAGES={home:['🏠','होम'],aarti:['🕉️','आरती'],katha:['📖','कथा'],puja:['🌺','पूजा सामग्री'],jaap:['📿','जाप माला'],pandit:['🧘','पंडित जी'],panchang:['🗓️','पंचांग']};
+const SYN=['दिया दीया दीपक diya deepak','आरती aarti arti','व्रत उपवास vrat upvas','रामायण रामचरितमानस ramayan ramayana ramcharitmanas','गीता gita geeta','पूजा puja pooja','भजन bhajan','कथा katha kahani'].map(g=>g.split(' '));
+const PAGES={granth:['📚','ग्रंथ'],home:['🏠','होम'],aarti:['🕉️','आरती'],katha:['📖','कथा'],puja:['🌺','पूजा सामग्री'],jaap:['📿','जाप माला'],pandit:['🧘','पंडित जी'],panchang:['🗓️','पंचांग']};
 
 /* State */
-let lang=load('lang','hi-IN'),size=load('size',18),jap=load('jap',{n:0,m:0}),filter='सब',query='',chat=[],rec,armed=0;
+let lang=load('lang','hi-IN'),size=load('size',18),jap=load('jap',{n:0,m:0}),filter='सब',query='',chat=load('chat',[]),pitch=load('pitch',1),wait=0,rec,armed=0;
 const done=load('checks',{}),scroll={};
 const font=d=>{size=Math.min(28,Math.max(16,size+d));document.documentElement.style.fontSize=size+'px';save('size',size)};
 
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+
 /* Speech */
 const tts=window.speechSynthesis;let speaking,run=0;
-function stop(){run++;tts?.cancel();if(speaking){speaking.textContent='🔊 सुनाओ';speaking=null}}
+function stop(){if(!speaking)return;run++;tts?.cancel();speaking.textContent='🔊 सुनाओ';speaking=null}
 function speak(btn,text){
   const was=speaking===btn;stop();if(was)return;
   if(!tts){btn.textContent='आवाज़ उपलब्ध नहीं';return}
-  const id=++run,parts=text.split(/[।॥\n.?]+/).filter(p=>p.trim());speaking=btn;btn.textContent='⏹ रोको';
-  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=lang;u.rate=.9;
+  pause();const id=++run,parts=text.split(/[।॥\n.?]+/).filter(p=>p.trim());speaking=btn;btn.textContent='⏹ रोको';
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);setVoice(u);
     if(i==parts.length-1)u.onend=()=>{if(id==run)stop()};tts.speak(u)});
 }
 const SAY='<button class="gold say">🔊 सुनाओ</button>';
@@ -102,23 +137,26 @@ const tile=(go,i,t,d)=>`<button class="tile" data-go="${go}"><i>${i}</i><span>${
 const itemTile=x=>tile('item-'+x.id,x.i,x.t,x.d);
 const rail=(t,h)=>`<h2>${t}</h2><div class="rail">${h}</div>`;
 const title=p=>`<h2>${PAGES[p][0]} ${PAGES[p][1]}</h2>`;
-const list=katha=>ITEMS.filter(x=>(x.c=='कथा')==katha);
+const group=c=>c=='कथा'?'katha':c=='ग्रंथ'?'granth':'aarti';
+const list=p=>ITEMS.filter(x=>group(x.c)==p);
 
 function home(){
   const recent=load('recent',[]).map(id=>ITEMS.find(x=>x.id==id)).filter(Boolean);
   main.innerHTML=`<div class="row" style="margin-top:1rem"><input id="q" type="search" placeholder="खोजें: आरती, व्रत, माला…" aria-label="खोज"><button id="mic" aria-label="बोलकर खोजें">🎤</button></div><p id="note" role="status"></p><div id="results"></div><div id="feed">
   <div class="hero"><small>आज का भक्ति पाठ</small><h2>${ITEMS[0].t}</h2><p>${ITEMS[0].d}</p><button class="gold" data-go="item-jagdish">पढ़ें और सुनें</button></div>
   ${recent.length?rail('हाल में देखा',recent.map(itemTile).join('')):''}
-  ${rail('लोकप्रिय आरती और पाठ',list(false).map(itemTile).join(''))}
-  ${rail('कथाएँ',list(true).map(itemTile).join(''))}
+  ${rail('लोकप्रिय आरती और पाठ',list('aarti').map(itemTile).join(''))}
+  ${rail('कथाएँ',list('katha').map(itemTile).join(''))}
+  ${rail('ग्रंथ',list('granth').map(itemTile).join(''))}
+  ${marks.length?rail('पसंदीदा',ITEMS.filter(x=>marks.includes(x.id)).map(itemTile).join('')):''}
   ${rail('आज की भक्ति',['puja','pandit','jaap','panchang'].map(p=>tile(p,...PAGES[p],p=='puja'?'रोज़ की पूजा':'खोलें')).join(''))}</div>`;
   $('#q').value=query;$('#q').oninput=e=>{query=e.target.value;search()};$('#mic').onclick=mic;search();
 }
 function search(){
-  const w=query.toLowerCase().replace(/[?।.,!]/g,'').split(/\s+/).filter(Boolean),has=s=>w.every(v=>s.toLowerCase().includes(v));
+  const w=query.toLowerCase().replace(/[?।.,!]/g,'').split(/\s+/).filter(Boolean),has=s=>w.every(v=>(SYN.find(g=>g.includes(v))||[v]).some(a=>s.toLowerCase().includes(a)));
   $('#feed').hidden=w.length>0;
   const hits=!w.length?[]:[
-    ...ITEMS.filter(x=>has([x.t,x.d,x.c,x.k].join(' '))).map(itemTile),
+    ...ITEMS.filter(x=>has([x.t,x.d,x.c,x.k,x.x].join(' '))).map(itemTile),
     ...Object.entries(PAGES).filter(([p,a])=>p!='home'&&has(p+' '+a[1])).map(([p,a])=>tile(p,...a,'पेज खोलें')),
     ...QA.filter(q=>has(q[0]+' '+q[1])).map(q=>tile('pandit','❓',q[0],'पंडित जी से पूछें'))];
   $('#results').innerHTML=w.length?`<div class="grid">${hits.join('')}</div>`+(hits.length?'':'<p>कुछ नहीं मिला। कोई छोटा शब्द लिखें, जैसे “आरती”।</p>'):'';
@@ -134,32 +172,58 @@ function mic(){
   try{rec.start()}catch{rec=null;note('माइक शुरू नहीं हुआ।')}
 }
 function library(page){
-  const katha=page=='katha',f=katha?'सब':filter;
-  main.innerHTML=title(page)+`<input id="find" type="search" placeholder="इस पेज में खोजें" style="width:100%" aria-label="खोज">`+(katha?'':`<div class="row wraps" style="margin:.8rem 0">${['सब','आरती','चालीसा','मंत्र'].map(c=>`<button data-f="${c}" class="${c==f?'gold':''}">${c}</button>`).join('')}</div>`)+'<div class="grid" id="grid" style="margin-top:.8rem"></div>';
-  const fill=()=>{const v=$('#find').value.toLowerCase();$('#grid').innerHTML=list(katha).filter(x=>(f=='सब'||x.c==f)&&[x.t,x.d,x.k].join(' ').toLowerCase().includes(v)).map(itemTile).join('')||'<p>कुछ नहीं मिला।</p>'};
+  const other=page!='aarti',f=other?'सब':filter;
+  main.innerHTML=title(page)+`<input id="find" type="search" placeholder="इस पेज में खोजें" style="width:100%" aria-label="खोज">`+(other?'':`<div class="row wraps" style="margin:.8rem 0">${['सब','आरती','भजन','चालीसा','मंत्र'].map(c=>`<button data-f="${c}" class="${c==f?'gold':''}">${c}</button>`).join('')}</div>`)+'<div class="grid" id="grid" style="margin-top:.8rem"></div>';
+  const fill=()=>{const v=$('#find').value.toLowerCase();$('#grid').innerHTML=list(page).filter(x=>(f=='सब'||x.c==f)&&[x.t,x.d,x.k].join(' ').toLowerCase().includes(v)).map(itemTile).join('')||'<p>कुछ नहीं मिला।</p>'};
   $('#find').oninput=fill;fill();
 }
+let P={x:null,i:0,on:false,parts:[]},token=0,loop=false,shuf=false,rate=load('rate',1),vname=load('voice',''),marks=load('marks',[]);
+const au=new Audio(),useMp3=()=>P.x?.mp3&&!P.bad;
+function setVoice(u){const v=tts.getVoices(),m=v.filter(x=>x.lang.replace('_','-')==lang),p=v.find(x=>x.name==vname)||m.find(x=>/google/i.test(x.name))||m[0];if(p)u.voice=p;u.lang=p?p.lang:lang;u.rate=.9*rate;u.pitch=pitch}
+const chunks=t=>t.split(/(?<=[।॥\n?!])/).flatMap(a=>a.match(/.{1,160}(\s|$)/g)||[a]).map(a=>a.trim()).filter(Boolean);
+function select(x){if(P.x==x)return;pause();P={x,i:0,on:false,parts:chunks(x.x)};au.src=x.mp3||'';save('recent',[x.id,...load('recent',[]).filter(i=>i!=x.id)].slice(0,4))}
+function pause(){token++;au.pause();if(P.on)tts?.cancel();P.on=false;ui()}
+function play(){stop();P.on=true;if(useMp3()){au.playbackRate=rate;au.play().catch(e=>{if(e.name=='NotAllowedError')pause();else{P.bad=true;talk()}})}else talk();ui()}
+function talk(){const t=++token;if(!tts){P.on=false;ui();return}tts.cancel();const u=new SpeechSynthesisUtterance(P.parts[P.i]);setVoice(u);u.onend=()=>{if(t!=token)return;if(++P.i<P.parts.length)talk();else ended()};tts.speak(u);ui()}
+function ended(){P.i=0;if(loop){au.currentTime=0;play()}else step(1,true)}
+function step(d,auto){if(!P.x)return;const q=ITEMS.filter(x=>x.c==P.x.c),n=q.indexOf(P.x);let j=shuf?Math.floor(Math.random()*q.length):n+d;if(auto&&!shuf&&j>=q.length){pause();return}const was=P.on||auto,full=page=='item-'+P.x.id;pause();select(q[(j+q.length)%q.length]);if(full){history.replaceState(history.state,'','#item-'+P.x.id);page=null;render()}if(was)play();ui()}
+au.onended=ended;au.ontimeupdate=()=>ui();au.onerror=()=>{if(P.on&&useMp3()){P.bad=true;talk()}};
+function ui(){
+  const m=$('#mini');if(!m)return;m.hidden=!P.x||page=='item-'+P.x.id;if(!P.x)return;
+  const icon=P.on?'⏸':'▶';$('#mt').textContent=P.x.t;$('#mt').dataset.go='item-'+P.x.id;$('#mp').textContent=icon;
+  if(page!='item-'+P.x.id||!$('#pp'))return;
+  $('#pp').textContent=icon;const r=$('#seek');r.max=useMp3()?1000:P.parts.length-1;r.value=useMp3()?au.currentTime/(au.duration||1)*1000:P.i;
+  main.querySelectorAll('[data-n]').forEach(e=>{const on=!useMp3()&&+e.dataset.n==P.i;if(on&&!e.classList.contains('now')&&P.on)e.scrollIntoView({block:'nearest'});e.classList.toggle('now',on)});
+}
 function reader(x){
-  save('recent',[x.id,...load('recent',[]).filter(i=>i!=x.id)].slice(0,4));
-  main.innerHTML=`<div class="hero"><h2>${x.t}</h2><small>${x.d}</small></div><div class="row wraps" style="margin-top:1rem">${SAY}<button data-size="-2">A-</button><button data-size="2">A+</button></div><article class="read">${x.x}</article>`;
-  $('.say').onclick=e=>speak(e.target,x.t+'।'+x.x);
+  select(x);
+  const b=(id,t,l,c='')=>`<button id="${id}" aria-label="${l}" class="${c}">${t}</button>`;
+  main.innerHTML=`<div class="hero art"><b>${x.i}</b><h2>${x.t}</h2><small>${x.c}</small></div><input id="seek" type="range" min="0" aria-label="आगे-पीछे करें"><div class="row ctl">${b('sh','🔀','शफ़ल',shuf?'gold':'')}${b('pv','⏮','पिछला')}${b('pp','▶','चलाएँ या रोकें','gold')}${b('nx','⏭','अगला')}${b('lp','🔁','दोहराएँ',loop?'gold':'')}</div><div class="row ctl">${[.8,1,1.2].map(v=>`<button data-r="${v}" class="${v==rate?'gold':''}">${v}x</button>`).join('')}${b('bm',marks.includes(x.id)?'★':'☆','बुकमार्क')}<button data-size="-2">A-</button><button data-size="2">A+</button></div><article class="read">${P.parts.map((t,n)=>`<p data-n="${n}" class="${t.startsWith('अर्थ')?'mean':''}">${esc(t)}</p>`).join('')}</article>`;
+  $('#pp').onclick=()=>P.on?pause():play();$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+  $('#sh').onclick=e=>{shuf=!shuf;e.target.classList.toggle('gold',shuf)};$('#lp').onclick=e=>{loop=!loop;e.target.classList.toggle('gold',loop)};
+  $('#bm').onclick=e=>{marks=marks.includes(x.id)?marks.filter(i=>i!=x.id):[...marks,x.id];save('marks',marks);e.target.textContent=marks.includes(x.id)?'★':'☆'};
+  main.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{rate=+e.dataset.r;save('rate',rate);au.playbackRate=rate;main.querySelectorAll('[data-r]').forEach(o=>o.classList.toggle('gold',o==e));if(P.on&&!useMp3())talk()});
+  $('#seek').oninput=e=>{if(useMp3())au.currentTime=e.target.value/1000*(au.duration||0);else{P.i=+e.target.value;P.on?talk():ui()}};
+  main.querySelectorAll('[data-n]').forEach(e=>e.onclick=()=>{if(!useMp3()){P.i=+e.dataset.n;play()}});
 }
 function puja(){
-  main.innerHTML=title('puja')+Object.entries(SETS).map(([id,[t,items]])=>`<section class="box" data-set="${id}"><h3>${t} सामग्री</h3><progress max="${items.length}"></progress><small></small>${items.map(n=>`<label><input type="checkbox" value="${n}" ${done[id+n]?'checked':''}><span>${n}</span></label>`).join('')}<div class="row wraps" style="margin-top:.8rem">${SAY}<button class="clear">सब टिक हटाएँ</button></div></section>`).join('');
-  main.querySelectorAll('section').forEach(s=>{
-    const id=s.dataset.set,boxes=[...s.querySelectorAll('input[type="checkbox"]')],[t,items]=SETS[id];
-    const update=()=>{boxes.forEach(c=>{c.checked?done[id+c.value]=true:delete done[id+c.value]});const n=boxes.filter(c=>c.checked).length;s.querySelector('progress').value=n;s.querySelector('small').textContent=`${n} / ${items.length} तैयार`;save('checks',done)};
-    boxes.forEach(c=>c.onchange=update);update();
-    s.querySelector('.clear').onclick=()=>{boxes.forEach(c=>c.checked=false);update()};
-    s.querySelector('.say').onclick=e=>speak(e.target,t+'।'+items.join('।')+'।टिक किया हुआ: '+boxes.filter(c=>c.checked).map(c=>c.value).join(', '));
-  });
+  let id=load('puja','daily');if(!SETS[id])id='daily';const [t,items]=SETS[id];
+  main.innerHTML=title('puja')+`<select id="ps" style="width:100%" aria-label="पूजा चुनें">${Object.entries(SETS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select><div class="box"><h3>${t} सामग्री</h3><progress max="${items.length}"></progress><small id="count"></small>${items.map(n=>`<label><input type="checkbox" value="${n}" ${done[id+n]?'checked':''}><span>${n}</span></label>`).join('')}<div class="row wraps" style="margin-top:.8rem">${SAY}<button id="clear">इस पूजा के टिक हटाएँ</button></div></div>`;
+  const boxes=[...main.querySelectorAll('input[type="checkbox"]')];
+  const update=()=>{boxes.forEach(c=>{c.checked?done[id+c.value]=true:delete done[id+c.value]});const n=boxes.filter(c=>c.checked).length;$('progress').value=n;$('#count').textContent=`${n} / ${items.length} तैयार`;save('checks',done)};
+  boxes.forEach(c=>c.onchange=update);update();
+  $('#ps').value=id;$('#ps').onchange=e=>{save('puja',e.target.value);stop();puja()};
+  $('#clear').onclick=()=>{boxes.forEach(c=>c.checked=false);update()};
+  $('.say').onclick=e=>speak(e.target,t+'।'+items.join('।'));
 }
 function jaap(){
-  main.innerHTML=title('jaap')+`<button id="tap" aria-label="जाप गिनें"><b></b></button><p id="stat" aria-live="polite" style="text-align:center"></p><div class="row wraps" style="justify-content:center">${SAY}<button id="reset">रीसेट</button></div>`;
+  main.innerHTML=title('jaap')+`<button id="tap" aria-label="जाप गिनें"><b></b></button><p id="stat" aria-live="polite" style="text-align:center"></p><div class="row wraps" style="justify-content:center">${SAY}<button id="undo">-1</button><button id="reset">रीसेट</button></div><div id="ask" class="box" hidden>गिनती और माला दोनों शून्य करें?<div class="row"><button id="yes" class="gold">हाँ</button><button id="no">नहीं</button></div></div>`;
   const draw=()=>{$('#tap b').textContent=jap.n;$('#tap').style.setProperty('--p',jap.n/1.08+'%');$('#stat').textContent=`गिनती: ${jap.n} / 108। पूरी माला: ${jap.m}`;save('jap',jap)};
   draw();
   $('#tap').onclick=()=>{if(jap.n>=108)jap.n=0;if(++jap.n==108){jap.m++;navigator.vibrate?.(400)}draw()};
-  $('#reset').onclick=e=>{if(Date.now()-armed>3000){armed=Date.now();e.target.textContent='पक्का? फिर दबाएँ';return}armed=0;jap={n:0,m:0};e.target.textContent='रीसेट';draw()};
+  $('#undo').onclick=()=>{if(!jap.n)return;if(jap.n==108&&jap.m)jap.m--;jap.n--;draw()};
+  $('#reset').onclick=()=>$('#ask').hidden=false;$('#no').onclick=()=>$('#ask').hidden=true;
+  $('#yes').onclick=()=>{jap={n:0,m:0};$('#ask').hidden=true;draw()};
   $('.say').onclick=e=>speak(e.target,$('#stat').textContent);
 }
 function panchang(){
@@ -168,24 +232,50 @@ function panchang(){
   $('#tithi').value=t.day==day?t.value:'';$('#tithi').oninput=e=>save('tithi',{day,value:e.target.value});
   $('.say').onclick=e=>speak(e.target,$('#p').innerText+($('#tithi').value?'। तिथि: '+$('#tithi').value:''));
 }
+const TOPICS=[
+['भक्ति','bhakti भक्ति','रोज़ श्रद्धा से भगवान को याद करना।','दीपक, माला','नियमितता दिखावे से अधिक ज़रूरी है।'],
+['व्रत','vrat upvas व्रत उपवास','संयम और भक्ति का संकल्प।','जल, फलाहार, पूजा सामग्री','बीमार, बुज़ुर्ग या गर्भवती व्यक्ति पहले डॉक्टर से पूछें।'],
+['सामग्री','samagri सामग्री','पूजा के अनुसार सामान बदलता है।','पूजा पेज पर सूची चुनें।','सामान पहले से एक थाली में रखें।'],
+['ग्रंथ','granth gita ramayan ग्रंथ गीता रामायण','गीता, रामचरितमानस आदि मार्ग दिखाते हैं।','साफ़ आसन, ग्रंथ','रोज़ थोड़ा पढ़ें और अर्थ समझें।'],
+['पूजा','puja पूजा','संकल्प, गणेश वंदना, पूजन, आरती, प्रसाद।','दीपक, फूल, रोली, अक्षत, प्रसाद','परिवार की परंपरा का पालन करें।']];
+const reply=([n,,a,b,c])=>`${n}\nसारांश: ${a}\nसामग्री: ${b}\nनियम: ${c}\nमुहूर्त के लिए लोकल पंडित जी से सलाह लें।`;
 function pandit(){
-  main.innerHTML=title('pandit')+`<div class="box">🙏 नमस्ते। सवाल चुनें या हिंदी / Hinglish में लिखें।<br><small>ये पहले से लिखे हुए जवाब हैं, कोई ऑनलाइन AI नहीं।</small></div><div id="chat" aria-live="polite"></div><div class="rail">${QA.map((q,i)=>`<button data-q="${i}" style="flex:none">${q[0]}</button>`).join('')}</div><form class="row"><input id="q" placeholder="अपना सवाल लिखें" style="flex:1;min-width:0" aria-label="सवाल"><button class="gold">पूछें</button></form><div class="row wraps" style="margin-top:.6rem">${SAY}<button id="clear">चैट साफ़ करें</button></div>`;
-  const draw=()=>{$('#chat').replaceChildren(...chat.map(([me,t])=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;return d}))};
-  const ask=(text,q)=>{stop();chat.push([1,text],[0,q?q[2]:'क्षमा करें, इस सवाल का तैयार जवाब अभी नहीं है। नीचे दिए सवाल चुनें या लोकल पंडित जी से पूछें।']);draw();$('#chat').lastChild.scrollIntoView({block:'nearest'})};
+  main.innerHTML=title('pandit')+`<div class="box">🙏 नमस्ते। सवाल चुनें या हिंदी / Hinglish में लिखें।<br><small>बटन वाले जवाब पहले से लिखे हैं। लिखा हुआ सवाल, सेटिंग में सर्वर जुड़ा हो तो, ऑनलाइन AI को भेजा जाता है। निजी जानकारी न लिखें।</small></div><div id="chat" aria-live="polite"></div><div class="rail">${QA.map((q,i)=>`<button data-q="${i}" style="flex:none">${q[0]}</button>`).join('')}</div><div class="row wraps">${TOPICS.map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('')}</div><form class="row" style="margin-top:.6rem"><input id="q" placeholder="अपना सवाल लिखें" style="flex:1;min-width:0" aria-label="सवाल"><button class="gold">पूछें</button></form><div class="row wraps" style="margin-top:.6rem">${SAY}<button id="clear">चैट साफ़ करें</button></div>`;
+  const keep=()=>{chat=chat.slice(-60);save('chat',chat)};
+  const draw=()=>{if(page!='pandit')return;$('#chat').replaceChildren(...chat.map(([me,t])=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;return d}))};
+  const ask=(text,q,r)=>{stop();chat.push([1,text],[0,r?r:q?q[2]:'क्षमा करें, इस सवाल का तैयार जवाब अभी नहीं है। नीचे दिए सवाल चुनें या लोकल पंडित जी से पूछें।']);keep();draw();$('#chat').lastChild.scrollIntoView({block:'nearest'})};
   main.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(QA[b.dataset.q][0],QA[b.dataset.q]));
-  $('form').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;const low=v.toLowerCase();ask(v,QA.find(q=>q[0]==v||q[1].split(' ').some(k=>low.includes(k))));$('#q').value=''};
-  $('#clear').onclick=()=>{stop();chat=[];draw()};
+  main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>ask(b.textContent,null,reply(TOPICS[b.dataset.t])));
+  $('form').onsubmit=async e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;const low=v.toLowerCase();const q=QA.find(q=>q[0]==v||q[1].split(' ').some(k=>low.includes(k))),t=TOPICS.find(t=>t[1].split(' ').some(k=>low.includes(k)));const url=load('api',''),off=!q&&t?reply(t):'';$('#q').value='';
+    if(!url||!navigator.onLine){ask(v,q,off);return}
+    if(wait)return;const id=wait=Date.now(),history=chat.slice(-10).map(([me,c])=>({role:me?'user':'assistant',content:c}));
+    stop();chat.push([1,v],[0,'पंडित जी लिख रहे हैं…']);draw();let a;
+    try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v,history,persona:'pandit_hi_expert'}),signal:AbortSignal.timeout(20000)});
+      const j=await r.json();if(!r.ok||typeof j.reply!='string'||!j.reply.trim())throw 0;a=j.reply+'\n— ऑनलाइन AI जवाब; पंडित जी से पुष्टि करें।'}
+    catch{a='(सर्वर से जवाब नहीं मिला, तैयार जवाब)\n'+(q?q[2]:off||'इस सवाल का तैयार जवाब नहीं है। लोकल पंडित जी से पूछें।')}
+    if(wait!=id)return;wait=0;chat[chat.length-1]=[0,a];keep();draw()};
+  $('#clear').onclick=()=>{stop();wait=0;chat=[];keep();draw()};
   $('.say').onclick=e=>{const a=chat.filter(m=>!m[0]).pop();speak(e.target,a?a[1]:'पहले कोई सवाल पूछें')};
   draw();
 }
+const KEYS=['checks','jap','tithi','size','lang','rate','voice','marks','recent','puja','pitch','chat'];
 function settings(){
-  main.innerHTML=`<h2>⚙️ सेटिंग्स</h2><div class="box row wraps">अक्षर का आकार <button data-size="-2">A-</button><button data-size="2">A+</button></div><div class="box"><label for="lang">बोलने और सुनने की भाषा</label><select id="lang" style="margin-top:.6rem"><option value="hi-IN">हिंदी</option><option value="en-IN">English</option></select></div>`;
+  main.innerHTML=`<h2>⚙️ सेटिंग्स</h2><div class="box row wraps">अक्षर <button data-size="-2">A-</button><button data-size="2">A+</button></div><div class="box"><label for="lang">भाषा</label><select id="lang"><option value="hi-IN">हिंदी</option><option value="en-IN">English</option></select><label for="voice">आवाज़</label><select id="voice" style="width:100%"></select><label for="rate">गति</label><select id="rate"><option value="0.8">0.8x</option><option value="1">1x</option><option value="1.2">1.2x</option></select><label for="pitch">स्वर (pitch)</label><input id="pitch" type="range" min="0.6" max="1.4" step="0.1"></div><div class="box"><label for="api">AI पंडित सर्वर URL</label><input id="api" type="url" placeholder="https://…workers.dev" style="width:100%"></div><div class="box"><h3>बैकअप</h3><div class="row wraps"><button id="exp" class="gold">Export</button><label>Import <input id="imp" type="file" accept=".json,application/json"></label></div><small id="bk"></small></div>`;
+  const voices=()=>{const el=$('#voice');if(!el)return;el.replaceChildren(new Option('अपने आप (Hindi)',''),...(tts?.getVoices()||[]).filter(v=>/^(hi|en.IN)/.test(v.lang)).map(v=>new Option(v.name,v.name)));el.value=vname};
+  voices();if(tts)tts.onvoiceschanged=voices;
   $('#lang').value=lang;$('#lang').onchange=e=>{lang=e.target.value;save('lang',lang)};
+  $('#voice').onchange=e=>{vname=e.target.value;save('voice',vname)};
+  $('#rate').value=rate;$('#rate').onchange=e=>{rate=+e.target.value;save('rate',rate)};
+  $('#pitch').value=pitch;$('#pitch').onchange=e=>{pitch=+e.target.value;save('pitch',pitch)};
+  $('#api').value=load('api','');$('#api').onchange=e=>{const v=e.target.value.trim();if(!v||v.startsWith('https://'))save('api',v);else e.target.value=load('api','')};
+  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'bhagyalakshmi',v:2,data:Object.fromEntries(KEYS.map(k=>[k,load(k,null)]))})],{type:'application/json'}));a.download='bhagyalakshmi-backup.json';a.click()};
+  $('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!='bhagyalakshmi'||j.v>2)throw 0;
+    KEYS.forEach(k=>{const v=j.data[k];if(v==null)return;if(['marks','recent'].includes(k)&&!Array.isArray(v))return;if(k=='chat'&&!(Array.isArray(v)&&v.every(m=>Array.isArray(m)&&typeof m[1]=='string')))return;if(k=='jap'&&!(Number.isInteger(v.n)&&Number.isInteger(v.m)))return;if(['size','rate'].includes(k)&&!(v>0))return;save(k,v)});location.reload()}catch{$('#bk').textContent='यह बैकअप फ़ाइल सही नहीं है।'}};
 }
 
 /* Router */
 let page=null;
-const VIEWS={home,aarti:()=>library('aarti'),katha:()=>library('katha'),puja,jaap,pandit,panchang,settings};
+const VIEWS={home,aarti:()=>library('aarti'),katha:()=>library('katha'),granth:()=>library('granth'),puja,jaap,pandit,panchang,settings};
 function render(){
   if(page)scroll[page]=scrollY;
   stop();rec?.abort();
@@ -195,7 +285,7 @@ function render(){
   item?reader(item):VIEWS[page]();
   main.insertAdjacentHTML('beforeend','<p style="text-align:center;margin-top:2rem"><small>ये सिर्फ धार्मिक जानकारी के लिए है; किसी विशेष पूजा या मुहूर्त के लिए लोकल पंडित जी से सलाह लें।</small></p>');
   $('#back').style.visibility=page=='home'?'hidden':'visible';
-  const tab=item?(item.c=='कथा'?'katha':'aarti'):page;
+  const tab=item?group(item.c):page;document.body.classList.toggle('full',!!item);ui();
   document.querySelectorAll('nav button').forEach(b=>b.dataset.go==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   scrollTo(0,scroll[page]||0);
 }
@@ -203,7 +293,7 @@ function go(p){
   if(p==page)return;
   scroll[p]=0;history.pushState({d:(history.state?.d||0)+1},'','#'+p);render();
 }
-$('nav').innerHTML=['home','aarti','katha','puja','jaap','pandit','panchang'].map(p=>`<button data-go="${p}">${PAGES[p][0]}<br>${p=='puja'?'पूजा':p=='jaap'?'जाप':p=='pandit'?'पंडित':PAGES[p][1]}</button>`).join('');
+$('nav').innerHTML=['home','aarti','katha','granth','puja','jaap','pandit'].map(p=>`<button data-go="${p}">${PAGES[p][0]}<br>${p=='puja'?'पूजा':p=='jaap'?'जाप':p=='pandit'?'पंडित':PAGES[p][1]}</button>`).join('');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go)go(b.dataset.go);
@@ -211,7 +301,13 @@ document.addEventListener('click',e=>{
   if(b.dataset.f){filter=b.dataset.f;library('aarti')}
 });
 $('#back').onclick=()=>history.state?.d?history.back():go('home');
+$('#mp').onclick=()=>P.on?pause():play();$('#mn').onclick=()=>step(1);$('#mx').onclick=()=>{pause();P={x:null,i:0,on:false,parts:[]};ui()};
 history.scrollRestoration='manual';
 addEventListener('popstate',render);
 font(0);render();
-</script></body></html>
+</script><script src="data-loader.js"></script>
+<script>
+const net=()=>document.getElementById('net').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
